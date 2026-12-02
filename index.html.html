@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Depresso Espresso - Freshly brewed specialty coffee and freshly baked pastries in Sta. Elena, Marikina City.">
+<title>Depresso Espresso | Freshly Brewed Coffee</title>
+
+<style>
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', 'Times New Roman', serif;
+}
+
+:root {
+--gold: #C69A5B;
+--light-gold: #E7C98A;
+--dark: #17100C;
+--brown: #302016;
+--cream: #F5EBDD;
+--muted: #CDBDAA;
+--caramel: #A8753E;
+}
+
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 90px;
+}
+
+body {
+background: var(--dark);
+color: var(--cream);
+line-height: 1.7;
+overflow-x: hidden;
+}
+
+.gold-text {
+background: linear-gradient(
+90deg,
+#a8753e,
+#e7c98a,
+#c69a5b,
+#f5dfb5,
+#a8753e
+);
+background-size: 200% auto;
+color: transparent;
+background-clip: text;
+-webkit-background-clip: text;
+animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+to { background-position: 200% center; }
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+button, input, textarea, select {
+font: inherit;
+}
+
+header {
+position: fixed;
+top: 0;
+width: 100%;
+z-index: 1000;
+background: rgba(23, 16, 12, .96);
+backdrop-filter: blur(15px);
+border-bottom: 1px solid rgba(198,154,91,.3);
+}
+
+.navbar {
+max-width: 1250px;
+margin: auto;
+padding: 10px 25px;
+min-height: 78px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+color: var(--light-gold);
+font-size: 1.3rem;
+font-weight: bold;
+letter-spacing: 1px;
+}
+
+.logo img {
+width: 52px;
+height: 52px;
+object-fit: cover;
+border-radius: 50%;
+border: 2px solid var(--gold);
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+list-style: none;
+gap: 28px;
+}
+
+.nav-links a {
+color: var(--cream);
+font-size: .95rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 1px;
+transition: .3s;
+padding-bottom: 7px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+color: var(--light-gold);
+border-bottom: 2px solid var(--gold);
+}
+
+.menu-toggle {
+display: none;
+background: none;
+border: none;
+color: var(--light-gold);
+font-size: 30px;
+cursor: pointer;
+}
+
+.hero {
+min-height: 100vh;
+background:
+linear-gradient(rgba(12,8,5,.55), rgba(12,8,5,.85)),
+url("https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1600&q=80");
+background-position: center;
+background-size: cover;
+background-attachment: fixed;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 120px 20px 80px;
+}
+
+.hero-overlay {
+max-width: 900px;
+animation: fadeUp 1.5s ease;
+}
+
+.hero-text .small-title {
+color: var(--light-gold);
+letter-spacing: 6px;
+text-transform: uppercase;
+font-size: 1rem;
+margin-bottom: 18px;
+}
+
+.hero h1 {
+font-size: clamp(3rem, 8vw, 6rem);
+line-height: 1.1;
+text-transform: uppercase;
+margin-bottom: 25px;
+letter-spacing: 3px;
+}
+
+.hero p {
+color: #F5EBDD;
+font-size: clamp(1.1rem, 3vw, 1.5rem);
+margin-bottom: 35px;
+}
+
+.hero p span {
+color: var(--light-gold);
+font-weight: bold;
+}
+
+.btn {
+display: inline-block;
+padding: 14px 38px;
+background: linear-gradient(135deg, #A8753E, #E7C98A, #C69A5B);
+color: #17100C;
+font-size: 1rem;
+font-weight: 800;
+text-transform: uppercase;
+border-radius: 40px;
+letter-spacing: 1px;
+transition: .3s;
+box-shadow: 0 0 25px rgba(198,154,91,.3);
+}
+
+.btn:hover {
+transform: translateY(-4px) scale(1.04);
+box-shadow: 0 0 35px rgba(198,154,91,.5);
+}
+
+section:not(.hero) {
+padding: 100px 7%;
+}
+
+.section-heading {
+text-align: center;
+margin-bottom: 50px;
+}
+
+.section-heading h2 {
+font-size: clamp(2rem, 5vw, 3rem);
+text-transform: uppercase;
+letter-spacing: 2px;
+margin-bottom: 10px;
+}
+
+.section-heading p {
+color: var(--muted);
+font-size: 1.05rem;
+}
+
+.section-heading .line {
+width: 85px;
+height: 3px;
+margin: 15px auto;
+background: var(--gold);
+}
+
+.section-container {
+max-width: 1200px;
+margin: auto;
+}
+
+#about {
+background: radial-gradient(circle at top, #302016, #17100C 70%);
+}
+
+.about-intro {
+text-align: center;
+max-width: 950px;
+margin: 0 auto 55px;
+}
+
+.about-intro h3 {
+color: var(--light-gold);
+font-size: 1.5rem;
+margin-bottom: 15px;
+}
+
+.about-intro p {
+color: var(--muted);
+font-size: 1.08rem;
+}
+
+.about-image {
+width: 100%;
+max-width: 700px;
+height: 350px;
+object-fit: cover;
+display: block;
+margin: 30px auto;
+border-radius: 18px;
+border: 2px solid rgba(198,154,91,.4);
+box-shadow: 0 10px 35px rgba(0,0,0,.5);
+}
+
+.about-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 25px;
+margin-top: 35px;
+}
+
+.info-card {
+background: #302016;
+border: 1px solid rgba(198,154,91,.3);
+border-radius: 15px;
+padding: 30px;
+transition: .3s;
+}
+
+.info-card:hover {
+transform: translateY(-5px);
+border-color: var(--gold);
+box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+.info-card h3 {
+color: var(--light-gold);
+font-size: 1.35rem;
+margin-bottom: 15px;
+}
+
+.info-card p,
+.info-card li {
+color: var(--muted);
+margin-bottom: 8px;
+}
+
+.info-card ul {
+padding-left: 20px;
+}
+
+.highlight {
+color: var(--light-gold);
+font-weight: bold;
+}
+
+.features-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+margin-top: 35px;
+}
+
+.feature-card {
+text-align: center;
+background: #302016;
+padding: 30px 22px;
+border-radius: 15px;
+border: 1px solid rgba(198,154,91,.25);
+transition: .3s;
+}
+
+.feature-card:hover {
+transform: translateY(-7px);
+background: rgba(198,154,91,.09);
+}
+
+.feature-card .emoji {
+font-size: 2.8rem;
+margin-bottom: 12px;
+}
+
+.feature-card h3 {
+color: var(--light-gold);
+margin-bottom: 12px;
+}
+
+.feature-card p {
+color: var(--muted);
+}
+
+.community {
+margin-top: 50px;
+text-align: center;
+padding: 35px;
+background: rgba(198,154,91,.08);
+border-radius: 15px;
+border: 1px solid rgba(198,154,91,.3);
+}
+
+.community h3 {
+color: var(--light-gold);
+margin-bottom: 20px;
+font-size: 1.5rem;
+}
+
+.community-list {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 15px;
+}
+
+.community-list span {
+padding: 12px 20px;
+background: #302016;
+border-radius: 30px;
+color: var(--cream);
+}
+
+#menu {
+background: #17100C;
+}
+
+.menu-category {
+margin-bottom: 65px;
+}
+
+.category-title {
+color: var(--light-gold);
+font-size: 1.8rem;
+text-align: center;
+margin-bottom: 30px;
+}
+
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 28px;
+}
+
+.menu-card {
+background: #302016;
+border: 1px solid rgba(198,154,91,.25);
+border-radius: 16px;
+overflow: hidden;
+transition: .35s;
+}
+
+.menu-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 35px rgba(0,0,0,.5);
+border-color: var(--gold);
+}
+
+.menu-card img {
+width: 100%;
+height: 220px;
+object-fit: cover;
+display: block;
+transition: .5s;
+}
+
+.menu-card:hover img {
+transform: scale(1.04);
+}
+
+.menu-card-content {
+padding: 23px;
+}
+
+.menu-card h3 {
+color: var(--light-gold);
+font-size: 1.2rem;
+margin-bottom: 8px;
+}
+
+.menu-card p {
+color: var(--muted);
+font-size: .95rem;
+min-height: 100px;
+}
+
+.price {
+display: inline-block;
+margin-top: 15px;
+color: var(--gold);
+font-size: 1.3rem;
+font-weight: bold;
+}
+
+#pricing {
+background: linear-gradient(145deg, #302016, #17100C);
+}
+
+.table-wrapper {
+overflow-x: auto;
+border-radius: 12px;
+border: 1px solid rgba(198,154,91,.35);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+min-width: 650px;
+background: #241711;
+}
+
+th, td {
+padding: 20px 18px;
+text-align: left;
+border-bottom: 1px solid rgba(198,154,91,.2);
+}
+
+th {
+color: #17100C;
+background: linear-gradient(135deg, #C69A5B, #E7C98A);
+font-size: .95rem;
+}
+
+td {
+color: var(--muted);
+}
+
+td:first-child {
+color: var(--light-gold);
+font-weight: bold;
+}
+
+tr:hover td {
+background: rgba(198,154,91,.07);
+}
+
+.combo-box {
+text-align: center;
+margin-top: 30px;
+padding: 25px;
+border: 1px solid var(--gold);
+background: rgba(198,154,91,.08);
+border-radius: 12px;
+}
+
+.combo-box h3 {
+color: var(--light-gold);
+margin-bottom: 8px;
+}
+
+#contact {
+background: radial-gradient(circle at center, #302016, #17100C 75%);
+}
+
+.contact-grid {
+display: grid;
+grid-template-columns: .9fr 1.1fr;
+gap: 35px;
+align-items: start;
+}
+
+.contact-details {
+padding: 35px;
+background: #302016;
+border: 1px solid rgba(198,154,91,.3);
+border-radius: 15px;
+}
+
+.contact-details h3 {
+color: var(--light-gold);
+font-size: 1.5rem;
+margin-bottom: 25px;
+}
+
+.contact-item {
+display: flex;
+gap: 15px;
+margin-bottom: 25px;
+}
+
+.contact-icon {
+font-size: 1.7rem;
+}
+
+.contact-item h4 {
+color: var(--light-gold);
+}
+
+.contact-item p,
+.contact-item a {
+color: var(--muted);
+overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+color: var(--light-gold);
+}
+
+.order-form {
+padding: 35px;
+background: #302016;
+border: 1px solid rgba(198,154,91,.3);
+border-radius: 15px;
+}
+
+.order-form h3 {
+color: var(--light-gold);
+font-size: 1.5rem;
+margin-bottom: 10px;
+}
+
+.order-form > p {
+color: var(--muted);
+margin-bottom: 20px;
+}
+
+.form-group {
+margin-bottom: 18px;
+}
+
+.form-group label {
+display: block;
+color: var(--light-gold);
+margin-bottom: 7px;
+font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+width: 100%;
+padding: 13px 15px;
+border-radius: 8px;
+border: 1px solid rgba(198,154,91,.35);
+background: #241711;
+color: var(--cream);
+outline: none;
+transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+border-color: var(--gold);
+box-shadow: 0 0 12px rgba(198,154,91,.2);
+}
+
+.form-group select option {
+background: #241711;
+color: var(--cream);
+}
+
+.form-group textarea {
+resize: vertical;
+min-height: 130px;
+}
+
+.submit-btn {
+width: 100%;
+padding: 15px;
+border: none;
+border-radius: 8px;
+background: linear-gradient(135deg, #A8753E, #E7C98A);
+color: #17100C;
+font-size: 1rem;
+font-weight: bold;
+text-transform: uppercase;
+cursor: pointer;
+transition: .3s;
+}
+
+.submit-btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 5px 20px rgba(198,154,91,.3);
+}
+
+#form-message {
+display: none;
+margin-top: 18px;
+padding: 15px;
+border-radius: 8px;
+color: #E7C98A;
+background: rgba(70,120,70,.15);
+border: 1px solid #779c68;
+overflow-wrap: anywhere;
+}
+
+footer {
+background: #0F0A07;
+border-top: 1px solid rgba(198,154,91,.3);
+padding: 45px 20px;
+text-align: center;
+}
+
+footer h2 {
+color: var(--light-gold);
+letter-spacing: 2px;
+margin-bottom: 10px;
+}
+
+footer p {
+color: var(--muted);
+margin-bottom: 8px;
+}
+
+.footer-links {
+margin: 20px 0;
+}
+
+.footer-links a {
+color: var(--gold);
+margin: 0 12px;
+display: inline-block;
+}
+
+.footer-links a:hover {
+color: var(--cream);
+}
+
+.copyright {
+margin-top: 25px;
+font-size: .85rem;
+color: #A89580;
+}
+
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(35px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@media(max-width: 950px) {
+.nav-links {
+gap: 15px;
+}
+
+.nav-links a {
+font-size: .82rem;
+}
+
+.menu-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media(max-width: 768px) {
+.navbar {
+padding: 10px 18px;
+}
+
+.logo {
+font-size: 1rem;
+}
+
+.menu-toggle {
+display: block;
+}
+
+.nav-links {
+position: absolute;
+top: 78px;
+left: 0;
+width: 100%;
+background: rgba(23,16,12,.98);
+display: none;
+flex-direction: column;
+align-items: center;
+gap: 0;
+padding: 15px 0 25px;
+border-bottom: 1px solid var(--gold);
+}
+
+.nav-links.show {
+display: flex;
+}
+
+.nav-links li {
+padding: 12px;
+}
+
+.nav-links a {
+font-size: .95rem;
+}
+
+.hero {
+background-attachment: scroll;
+}
+
+section:not(.hero) {
+padding: 75px 6%;
+}
+
+.about-grid,
+.features-grid,
+.contact-grid {
+grid-template-columns: 1fr;
+}
+
+.menu-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+}
+
+.menu-card img {
+height: 170px;
+}
+
+.menu-card-content {
+padding: 15px;
+}
+
+.menu-card p {
+min-height: auto;
+}
+
+.menu-card h3 {
+font-size: 1.05rem;
+}
+
+.price {
+font-size: 1.15rem;
+}
+
+.about-image {
+height: 260px;
+}
+}
+
+@media(max-width: 480px) {
+.menu-grid {
+grid-template-columns: 1fr;
+}
+
+.hero h1 {
+font-size: 2.8rem;
+}
+
+.hero-text .small-title {
+letter-spacing: 3px;
+font-size: .8rem;
+}
+
+.community-list {
+flex-direction: column;
+}
+
+.info-card,
+.contact-details,
+.order-form {
+padding: 23px;
+}
+}
+
+@media(prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+scroll-behavior: auto !important;
+animation-duration: .01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: .01ms !important;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+
+<a href="#home" class="logo">
+<img
+src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=200&q=80"
+alt="Depresso Espresso Coffee Logo">
+<span>DEPRESSO ESPRESSO</span>
+</a>
+
+<button class="menu-toggle" id="menuToggle"
+aria-label="Toggle navigation" aria-expanded="false">
+☰
+</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home" class="active">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-overlay">
+<div class="hero-text">
+
+<p class="small-title">Welcome to Depresso Espresso</p>
+
+<h1 class="gold-text">
+Freshly Brewed Coffee
+</h1>
+
+<p>
+Experience the perfect cup every time at
+<span>Depresso Espresso</span>
+</p>
+
+<a href="#menu" class="btn">View Menu</a>
+
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="section-container">
+
+<div class="section-heading">
+<h2 class="gold-text">☕ About Depresso Espresso</h2>
+<div class="line"></div>
+<p>Your coffee, your comfort, your everyday escape.</p>
+</div>
+
+<div class="about-intro">
+
+<h3>
+"Serving as a digital home base that bridges our
+physical store and online customers."
+</h3>
+
+<p>
+Welcome to Depresso Espresso, located in Sta. Elena,
+Marikina City. We created this digital home base to
+connect our physical coffee shop with online customers—
+building brand awareness, customer credibility, and
+convenient advance ordering whether you are reviewing
+for exams or working the graveyard shift.
+</p>
+
+<img
+class="about-image"
+src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80"
+alt="Freshly brewed coffee with beautiful latte art">
+
+</div>
+
+<div class="about-grid">
+
+<div class="info-card">
+<h3>🏢 Company Profile</h3>
+
+<p><span class="highlight">Business Name:</span>
+Depresso Espresso Café</p>
+
+<p><span class="highlight">Location:</span>
+W. C. Paz St., Sta. Elena, Marikina City</p>
+
+<p><span class="highlight">Store Hours:</span>
+Daily, 7:00 AM – 2:00 AM</p>
+
+<p><span class="highlight">Contact Hotline:</span>
+(02) 8721-9921</p>
+
+<p><span class="highlight">Email:</span>
+depressoespresso.marikina@gmail.com</p>
+</div>
+
+<div class="info-card">
+<h3>🎯 Mission & Vision</h3>
+
+<p>
+<span class="highlight">Our Mission:</span>
+To serve affordable, high-caffeine, freshly brewed
+specialty coffee and warm pastries in a welcoming
+space designed for late-night productivity.
+</p>
+
+<p>
+<span class="highlight">Our Vision:</span>
+To become a trusted community coffee destination
+that brings students, professionals, and coffee
+lovers together through quality coffee and a
+welcoming environment.
+</p>
+</div>
+
+<div class="info-card">
+<h3>👥 Founding Team</h3>
+
+<p>Sta. Elena High School</p>
+
+<ul>
+<li>Isidro – Team Leader</li>
+<li>Mondejar</li>
+<li>Eser</li>
+<li>Lawani</li>
+<li>Cena</li>
+</ul>
+</div>
+
+<div class="info-card">
+<h3>📍 Our Location & Schedule</h3>
+
+<p>
+Located at W. C. Paz St., Sta. Elena,
+Marikina City.
+</p>
+
+<p>
+We welcome coffee lovers every day, from
+7:00 AM until 2:00 AM.
+</p>
+
+<p>
+Whether it's an early morning coffee or a
+midnight study session, we've got your cup ready!
+</p>
+</div>
+
+</div>
+
+<div class="section-heading" style="margin-top:70px;">
+<h2 class="gold-text">Why Choose Us?</h2>
+<div class="line"></div>
+<p>More than coffee, it's an experience.</p>
+</div>
+
+<div class="features-grid">
+
+<div class="feature-card">
+<div class="emoji">🌱</div>
+<h3>Small-Batch Roasted</h3>
+<p>
+100% locally sourced Philippine Arabica and Robusta
+beans roasted weekly for bold flavor and rich
+golden crema.
+</p>
+</div>
+
+<div class="feature-card">
+<div class="emoji">⚡</div>
+<h3>Late-Night Study Hub</h3>
+<p>
+Free high-speed Wi-Fi, power outlets at every
+table, and extended hours until 2:00 AM
+for night owls.
+</p>
+</div>
+
+<div class="feature-card">
+            <div class="emoji">🥐</div>
+            <h3>Baked Fresh Daily</h3>
+            <p>
+                Flaky croissants, berry danishes, and vanilla
+                cream puffs baked every morning to pair
+                with your brew.
+            </p>
+        </div>
+
+    </div>
+
+    
+    <div class="community">
+
+        <h3>Our Core Community & Target Audience</h3>
+
+        <div class="community-list">
+            <span>☕ Passionate Coffee Lovers</span>
+            <span>🌙 Hardworking Night Shift Workers</span>
+            <span>📚 Students Who Love Procrastinating</span>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<section id="menu">
+<div class="section-container">
+
+    <div class="section-heading">
+        <h2 class="gold-text">📜 Depresso Espresso Menu</h2>
+        <div class="line"></div>
+        <p>
+            Handcrafted hot espresso, chilled iced lattes,
+            and freshly baked pastries.
+        </p>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div class="menu-category">
+
+        <h3 class="category-title">
+            ☕ Signature Hot & Iced Beverages
+        </h3>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80"
+                alt="Classic Velvet Latte">
+
+                <div class="menu-card-content">
+                    <h3>Classic Velvet Latte</h3>
+                    <p>
+                        Smooth steamed whole milk poured over
+                        a rich double shot of espresso, finished
+                        with silky heart microfoam.
+                    </p>
+                    <span class="price">₱145</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+                alt="Golden Caramel Macchiato">
+
+                <div class="menu-card-content">
+                    <h3>Golden Caramel Macchiato</h3>
+                    <p>
+                        Creamy vanilla-infused steamed milk layered
+                        with bold espresso and house-made salted
+                        caramel drizzle.
+                    </p>
+                    <span class="price">₱160</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                alt="Iced Spanish Latte">
+
+                <div class="menu-card-content">
+                    <h3>Iced Spanish Latte</h3>
+                    <p>
+                        Chilled double espresso shaken with creamy
+                        condensed milk over ice—our bestseller
+                        for late-night cramming.
+                    </p>
+                    <span class="price">₱155</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80"
+                alt="The Depresso Shot">
+
+                <div class="menu-card-content">
+                    <h3>The "Depresso" Shot</h3>
+                    <p>
+                        Pure, high-caffeine double espresso
+                        extraction topped with thick golden
+                        crema for instant focus.
+                    </p>
+                    <span class="price">₱110</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=600&q=80"
+                alt="Midnight Dark Mocha">
+
+                <div class="menu-card-content">
+                    <h3>Midnight Dark Mocha</h3>
+                    <p>
+                        Rich Belgian dark cocoa melted into hot
+                        espresso and steamed milk, topped
+                        with cocoa dusting.
+                    </p>
+                    <span class="price">₱165</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                alt="Iced Ceremonial Matcha">
+
+                <div class="menu-card-content">
+                    <h3>Iced Ceremonial Matcha</h3>
+                    <p>
+                        Authentic Uji green tea whisked to
+                        perfection and served chilled over
+                        creamy milk and ice.
+                    </p>
+                    <span class="price">₱170</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PASTRIES -->
+    <div class="menu-category">
+
+        <h3 class="category-title">
+            🥐 Freshly Baked Pastries & Sweets
+        </h3>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80"
+                alt="Vanilla Bean Cream Puffs">
+
+                <div class="menu-card-content">
+                    <h3>Vanilla Bean Cream Puffs</h3>
+                    <p>
+                        Crisp golden choux pastry shells piped
+                        full of chilled vanilla custard and
+                        dusted with powdered sugar.
+                    </p>
+                    <span class="price">₱130</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+                alt="Mixed Berry Custard Danish">
+
+                <div class="menu-card-content">
+                    <h3>Mixed Berry Custard Danish</h3>
+                    <p>
+                        Flaky golden puff pastry squares layered
+                        with sweet cream cheese, fresh blueberries,
+                        and raspberries.
+                    </p>
+                    <span class="price">₱140</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                alt="Iced Glazed Croissants">
+
+                <div class="menu-card-content">
+                    <h3>Iced Glazed Croissants</h3>
+                    <p>
+                        Warm, buttery crescent layers baked
+                        to a crisp golden brown and drizzled
+                        with vanilla sugar icing.
+                    </p>
+                    <span class="price">₱125</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</section>
+
+
+<section id="pricing">
+<div class="section-container">
+
+    <div class="section-heading">
+        <h2 class="gold-text">💰 Sizes, Add-Ons & Combos</h2>
+        <div class="line"></div>
+        <p>Customize your coffee and enjoy more with every order.</p>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Menu Category</th>
+                    <th>Regular (12 oz)</th>
+                    <th>Large (16 oz)</th>
+                    <th>Available Add-Ons</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Hot Espresso Classics</td>
+                    <td>₱110 – ₱145</td>
+                    <td>₱130 – ₱165</td>
+                    <td>Extra Espresso Shot (+₱35)</td>
+                </tr>
+
+                <tr>
+                    <td>Iced Specialty Lattes</td>
+                    <td>₱155 – ₱170</td>
+                    <td>₱175 – ₱190</td>
+                    <td>Oat Milk / Caramel Drizzle (+₱30)</td>
+                </tr>
+
+                <tr>
+                    <td>Bakery & Pastries</td>
+                    <td colspan="2">₱125 – ₱140 per serving</td>
+                    <td>Student Study Combo: Any Drink + Pastry (Save ₱20)</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="combo-box">
+        <h3>📚 Student Study Combo</h3>
+        <p>
+            Pair any drink with your favorite pastry and
+            enjoy ₱20 savings!
+        </p>
+    </div>
+
+</div>
+</section>
+
+
+<section id="contact">
+<div class="section-container">
+
+    <div class="section-heading">
+        <h2 class="gold-text">📍 Contact & Online Orders</h2>
+        <div class="line"></div>
+        <p>
+            Order ahead, reserve a study table, or register
+            for our Student & Night-Shift Loyalty Card!
+        </p>
+    </div>
+
+    <div class="contact-grid">
+
+        <!-- CONTACT DETAILS -->
+        <div class="contact-details">
+
+            <h3>Get In Touch With Us</h3>
+
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>
+                    <h4>Our Location</h4>
+                    <p>W. C. Paz St., Sta. Elena, Marikina City</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🕒</div>
+                <div>
+                    <h4>Store Hours</h4>
+                    <p>Open Daily: 7:00 AM – 2:00 AM</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div>
+                    <h4>Contact Hotline</h4>
+                    <p><a href="tel:+63287219921">(02) 8721-9921</a></p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div>
+                    <h4>Email Address</h4>
+                    <p>
+                        <a href="mailto:depressoespresso.marikina@gmail.com">
+                        depressoespresso.marikina@gmail.com
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">☕</div>
+                <div>
+                    <h4>Our Promise</h4>
+                    <p>
+                        Freshly brewed coffee, delicious pastries,
+                        and a welcoming space for everyone.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="order-form">
+
+            <h3>📝 Online Order & Registration</h3>
+
+            <p>
+                Fill out the form below to send us your
+                order, reservation, registration, or inquiry.
+            </p>
+
+            <form id="orderForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Contact Number *</label>
+                    <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your contact number"
+                    autocomplete="tel"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label for="requestType">Select Request Type *</label>
+
+                    <select
+                    id="requestType"
+                    name="requestType"
+                    required>
+
+                        <option value="" disabled selected>
+                            Choose your request
+                        </option>
+
+                        <option value="Advance Coffee & Pastry Pick-Up Order">
+                            Advance Coffee & Pastry Pick-Up Order
+                        </option>
+
+                        <option value="Late-Night Study Table Reservation">
+                            Late-Night Study Table Reservation
+                        </option>
+
+                        <option value="Loyalty Card Registration (Student / Night-Shift)">
+                            Loyalty Card Registration (Student / Night-Shift)
+                        </option>
+
+                        <option value="General Inquiry & Feedback">
+                            General Inquiry & Feedback
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="details">
+                        Your Order Items / Message Details *
+                    </label>
+
+                    <textarea
+                    id="details"
+                    name="details"
+                    placeholder="Write your coffee orders, pastry selections, preferred reservation time, or message here..."
+                    required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Order / Registration
+                </button>
+
+                <div id="form-message" role="status" aria-live="polite"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<footer>
+
+    <h2>☕ DEPRESSO ESPRESSO</h2>
+
+    <p>Freshly Brewed Coffee. Freshly Made Memories.</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p>
+        Address: W. C. Paz St., Sta. Elena, Marikina City
+    </p>
+
+    <p>
+        Hotline: (02) 8721-9921
+    </p>
+
+    <p>
+        Email: depressoespresso.marikina@gmail.com
+    </p>
+
+    <p class="copyright">
+        © <span id="year"></span> Depresso Espresso Café.
+        All Rights Reserved.
+    </p>
+
+    <p class="copyright">
+        Designed for Depresso Espresso | Sta. Elena High School
+    </p>
+
+</footer>
+
+
+<script>
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    const isOpen = navLinks.classList.toggle("show");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+// CLOSE MOBILE MENU AFTER CLICKING A LINK
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+
+});
+
+// ACTIVE NAVIGATION LINK
+const sections = document.querySelectorAll("section[id]");
+const navigationLinks = document.querySelectorAll(".nav-links a");
+
+function updateActiveLink() {
+
+    let current = "home";
+
+    sections.forEach(function(section) {
+
+        const sectionTop = section.offsetTop - 130;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navigationLinks.forEach(function(link) {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", updateActiveLink);
+
+// CURRENT COPYRIGHT YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// ONLINE ORDER FORM VALIDATION
+document.getElementById("orderForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const request = document.getElementById("requestType").value;
+        const details = document.getElementById("details").value.trim();
+
+        const message = document.getElementById("form-message");
+
+        if (!name || !email || !phone || !request || !details) {
+            message.style.display = "block";
+            message.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        message.style.display = "block";
+
+        message.textContent =
+            "Thank you, " + name +
+            "! Your " + request +
+            " details have been entered successfully. " +
+            "Please contact the café directly to confirm your request. " +
+            "This demo form does not transmit or store orders.";
+
+        this.reset();
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+
